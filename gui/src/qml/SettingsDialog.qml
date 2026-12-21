@@ -445,7 +445,7 @@ DialogView {
                 }
             }
 
-            C.TabButton {
+            TabButton {
                 text: qsTr("Discord")
                 id: discord
                 focusPolicy: Qt.NoFocus
@@ -478,11 +478,6 @@ DialogView {
             }
 
             Item {
-                C.SettingsCard {
-                    anchors.fill: parent
-                    anchors.margins: 6
-                }
-
                 // General
                 Flickable {
                     id: generalFlick
@@ -509,10 +504,10 @@ DialogView {
                         GridLayout {
                             Layout.alignment: Qt.AlignHCenter
                             columns: 3
-                            rowSpacing: 10
+                            rowSpacing: 5
                             columnSpacing: 20
 
-                            C.SettingLabel {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("Action On Disconnect:")
                             }
@@ -526,12 +521,12 @@ DialogView {
                             onActivated: index => Chiaki.settings.disconnectAction = index
                         }
 
-                        C.SettingHint {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("(Ask)")
                         }
 
-                        C.SettingLabel {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("Action On Suspend:")
                         }
@@ -543,12 +538,12 @@ DialogView {
                             onActivated: index => Chiaki.settings.suspendAction = index
                         }
 
-                        C.SettingHint {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("(Do Nothing)")
                         }
 
-                        C.SettingLabel {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("Steam Deck Haptics:")
                             visible: (typeof Chiaki.settings.steamDeckHaptics !== "undefined")
@@ -566,13 +561,13 @@ DialogView {
                             visible: (typeof Chiaki.settings.steamDeckHaptics !== "undefined")
                         }
 
-                        C.SettingHint {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("(Unchecked)")
                             visible: (typeof Chiaki.settings.steamDeckHaptics !== "undefined")
                         }
 
-                        C.SettingLabel {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("Steam Deck Vertical:")
                             visible: typeof Chiaki.settings.verticalDeck !== "undefined"
@@ -590,13 +585,13 @@ DialogView {
                             visible: typeof Chiaki.settings.verticalDeck !== "undefined"
                         }
 
-                        C.SettingHint {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("(Unchecked)")
                             visible: typeof Chiaki.settings.verticalDeck !== "undefined"
                         }
 
-                        C.SettingLabel {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("Audio/Video:")
                         }
@@ -608,12 +603,12 @@ DialogView {
                             onActivated: index => Chiaki.settings.audioVideoDisabled = index
                         }
 
-                        C.SettingHint {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("(Audio and Video Enabled)")
                         }
 
-                        C.SettingLabel {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("Log Directory:")
                         }
@@ -640,7 +635,7 @@ DialogView {
                         Label {
 
                         }
-                        C.SettingLabel {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("Streamer Mode (Hides Info)")
                         }
@@ -650,12 +645,12 @@ DialogView {
                             onToggled: Chiaki.settings.streamerMode = !Chiaki.settings.streamerMode
                         }
 
-                        C.SettingHint {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("(Unchecked)")
                         }
 
-                        C.SettingLabel {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("Stream Menu Shortcut Enabled")
                         }
@@ -675,7 +670,7 @@ DialogView {
                             }
                         }
 
-                            C.SettingHint {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("(Checked)")
                             }
@@ -684,7 +679,7 @@ DialogView {
                             spacing: 10
                             visible: Chiaki.settings.streamMenuEnabled
                             Layout.alignment: Qt.AlignHCenter
-                            C.SettingLabel {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("Stream Menu Combo:")
                             }
@@ -765,7 +760,7 @@ DialogView {
                             KeyNavigation.right: streamMenuShortcut4
                         }
 
-                            C.SettingHint {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("(L1+R1+L3+R3)")
                             }
@@ -775,11 +770,6 @@ DialogView {
             }
 
             Item {
-                C.SettingsCard {
-                    anchors.fill: parent
-                    anchors.margins: 6
-                }
-
                 // Video
                 Flickable {
                     id: videoFlick
@@ -806,7 +796,7 @@ DialogView {
                         rowSpacing: 10
                         columnSpacing: 20
 
-                        C.SettingLabel {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("Hardware Decoder:")
                         }
@@ -842,12 +832,12 @@ DialogView {
                         }
                     }
 
-                    C.SettingHint {
+                    Label {
                         Layout.alignment: Qt.AlignRight
                         text: qsTr("(Auto)")
                     }
 
-                    C.SettingLabel {
+                    Label {
                         Layout.alignment: Qt.AlignRight
                         text: qsTr("Window Type:")
                     }
@@ -861,12 +851,12 @@ DialogView {
                         onActivated: (index) => Chiaki.settings.windowType = index;
                     }
 
-                    C.SettingHint {
+                    Label {
                         Layout.alignment: Qt.AlignRight
                         text: qsTr("(Fullscreen)")
                     }
 
-                    C.SettingLabel {
+                    Label {
                         Layout.alignment: Qt.AlignRight
                         text: qsTr("Custom Resolution Width")
                         visible: Chiaki.settings.windowType == 1
@@ -892,13 +882,13 @@ DialogView {
                         }
                     }
 
-                    C.SettingHint {
+                    Label {
                         Layout.alignment: Qt.AlignRight
                         text: qsTr("(1920)")
                         visible: Chiaki.settings.windowType == 1
                     }
 
-                    C.SettingLabel {
+                    Label {
                         Layout.alignment: Qt.AlignRight
                         text: qsTr("Custom Resolution Height")
                         visible: Chiaki.settings.windowType == 1
@@ -924,13 +914,13 @@ DialogView {
                         }
                     }
 
-                    C.SettingHint {
+                    Label {
                         Layout.alignment: Qt.AlignRight
                         text: qsTr("(1080)")
                         visible: Chiaki.settings.windowType == 1
                     }
 
-                    C.SettingLabel {
+                    Label {
                         Layout.alignment: Qt.AlignRight
                         text: qsTr("Toggle Fullscreen on Double-click:")
                     }
@@ -940,12 +930,12 @@ DialogView {
                         onToggled: Chiaki.settings.fullscreenDoubleClick = checked
                     }
 
-                    C.SettingHint {
+                    Label {
                         Layout.alignment: Qt.AlignRight
                         text: qsTr("(Unchecked)")
                     }
 
-                    C.SettingLabel {
+                    Label {
                         Layout.alignment: Qt.AlignRight
                         text: qsTr("Hide Cursor during Stream")
                     }
@@ -954,12 +944,12 @@ DialogView {
                         onToggled: Chiaki.settings.hideCursor = !Chiaki.settings.hideCursor
                     }
 
-                    C.SettingHint {
+                    Label {
                         Layout.alignment: Qt.AlignRight
                         text: qsTr("(Checked)")
                     }
 
-                    C.SettingLabel {
+                    Label {
                         Layout.alignment: Qt.AlignRight
                         text: qsTr("Vertical Sync:")
                     }
@@ -973,12 +963,12 @@ DialogView {
                         }
                     }
 
-                    C.SettingHint {
+                    Label {
                         Layout.alignment: Qt.AlignRight
                         text: qsTr("(Unchecked)")
                     }
 
-                    C.SettingLabel {
+                    Label {
                         Layout.alignment: Qt.AlignRight
                         text: qsTr("Render Preset:")
                     }
@@ -1000,12 +990,12 @@ DialogView {
                         }
                     }
 
-                    C.SettingHint {
+                    Label {
                         Layout.alignment: Qt.AlignRight
                         text: qsTr("(High Quality)")
                     }
 
-                    C.SettingLabel {
+                    Label {
                         Layout.alignment: Qt.AlignRight
                         text: qsTr("Frame Delivery:")
                     }
@@ -1024,12 +1014,12 @@ DialogView {
                         }
                     }
 
-                    C.SettingHint {
+                    Label {
                         Layout.alignment: Qt.AlignRight
                         text: qsTr("(Direct Mapping)")
                     }
 
-                    C.SettingLabel {
+                    Label {
                         Layout.alignment: Qt.AlignRight
                         text: qsTr("Frame Mixer:")
                     }
@@ -1042,12 +1032,12 @@ DialogView {
                         onActivated: index => Chiaki.settings.placeboFrameMixer = index
                     }
 
-                    C.SettingHint {
+                    Label {
                         Layout.alignment: Qt.AlignRight
                         text: qsTr("(None)")
                     }
 
-                    C.SettingLabel {
+                    Label {
                         Layout.alignment: Qt.AlignRight
                         text: qsTr("Renderer Backend:")
                     }
@@ -1065,12 +1055,12 @@ DialogView {
                         }
                     }
 
-                    C.SettingHint {
+                    Label {
                         Layout.alignment: Qt.AlignRight
                         text: qsTr("(Vulkan)")
                     }
 
-                    C.SettingLabel {
+                    Label {
                         Layout.alignment: Qt.AlignRight
                         text: qsTr("Vulkan Deferred Swap:")
                         visible: Chiaki.settings.rendererBackend == 0
@@ -1082,13 +1072,13 @@ DialogView {
                         visible: Chiaki.settings.rendererBackend == 0
                     }
 
-                    C.SettingHint {
+                    Label {
                         Layout.alignment: Qt.AlignRight
                         text: qsTr("(Unchecked)")
                         visible: Chiaki.settings.rendererBackend == 0
                     }
 
-                    C.SettingLabel {
+                    Label {
                         Layout.alignment: Qt.AlignRight
                         text: qsTr("Custom Renderer Settings")
                         visible: Chiaki.window.videoPreset == ChiakiWindow.VideoPreset.Custom
@@ -1104,7 +1094,7 @@ DialogView {
 
                     Label { visible: Chiaki.window.videoPreset == ChiakiWindow.VideoPreset.Custom }
 
-                    C.SettingLabel {
+                    Label {
                         Layout.alignment: Qt.AlignRight
                         text: qsTr("Display Settings")
                     }
@@ -1123,11 +1113,6 @@ DialogView {
             }
 
             Item {
-                C.SettingsCard {
-                    anchors.fill: parent
-                    anchors.margins: 6
-                }
-
                 // Stream
                 Flickable {
                     id: streamFlick
@@ -1154,7 +1139,7 @@ DialogView {
                         rowSpacing: 10
                         columnSpacing: 20
 
-                        C.SettingLabel {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("Settings for:")
                         }
@@ -1184,27 +1169,27 @@ DialogView {
 
                     }
 
-                    C.SettingLabel {
+                    Label {
                         Layout.alignment: Qt.AlignRight
                         text: qsTr("")
                     }
 
-                    C.SettingLabel {
+                    Label {
                         Layout.alignment: Qt.AlignRight
                         text: qsTr("")
                     }
 
-                    C.SettingLabel {
+                    Label {
                         Layout.alignment: Qt.AlignRight
                         text: qsTr("")
                     }
 
-                    C.SettingLabel {
+                    Label {
                         Layout.alignment: Qt.AlignRight
                         text: qsTr("")
                     }
 
-                    C.SettingLabel {
+                    Label {
                         Layout.alignment: Qt.AlignRight
                         text: qsTr("")
                     }
@@ -1219,7 +1204,7 @@ DialogView {
                         text: qsTr("Remote")
                     }
 
-                    C.SettingLabel {
+                    Label {
                         Layout.alignment: Qt.AlignRight
                         text: qsTr("Resolution:")
                     }
@@ -1308,7 +1293,7 @@ DialogView {
                         }
                     }
 
-                    C.SettingLabel {
+                    Label {
                         Layout.alignment: Qt.AlignRight
                         text: qsTr("FPS:")
                     }
@@ -1385,7 +1370,7 @@ DialogView {
                         }
                     }
 
-                    C.SettingLabel {
+                    Label {
                         Layout.alignment: Qt.AlignRight
                         text: qsTr("Bitrate:")
                     }
@@ -1523,7 +1508,7 @@ DialogView {
                         }
                     }
 
-                    C.SettingLabel {
+                    Label {
                         Layout.alignment: Qt.AlignRight
                         text: qsTr("Codec:")
                         visible: selectedConsole == SettingsDialog.Console.PS5
@@ -1585,11 +1570,6 @@ DialogView {
             }
 
             Item {
-                C.SettingsCard {
-                    anchors.fill: parent
-                    anchors.margins: 6
-                }
-
                 // Audio and Wifi
                 Flickable {
                     id: audiowifiFlick
@@ -1618,7 +1598,7 @@ DialogView {
                             top: parent.top
                             horizontalCenter: parent.horizontalCenter
                         }
-                        C.SettingLabel {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("Output Device:")
                         }
@@ -1637,12 +1617,12 @@ DialogView {
                             KeyNavigation.priority: popup.visible ? KeyNavigation.AfterItem : KeyNavigation.BeforeItem
                         }
 
-                        C.SettingHint {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("(Auto)")
                         }
 
-                        C.SettingLabel {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("Input Device:")
                         }
@@ -1661,12 +1641,12 @@ DialogView {
                             KeyNavigation.priority: popup.visible ? KeyNavigation.AfterItem : KeyNavigation.BeforeItem
                         }
 
-                        C.SettingHint {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("(Auto)")
                         }
 
-                        C.SettingLabel {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("Audio Buffer Size:")
                         }
@@ -1693,12 +1673,12 @@ DialogView {
                             }
                         }
 
-                        C.SettingHint {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("(50 ms)")
                         }
 
-                        C.SettingLabel {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("Audio Volume:")
                         }
@@ -1723,12 +1703,12 @@ DialogView {
                             }
                         }
 
-                        C.SettingHint {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("(100%)")
                         }
 
-                        C.SettingLabel {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("Start Mic Unmuted:")
                         }
@@ -1738,12 +1718,12 @@ DialogView {
                             onToggled: Chiaki.settings.startMicUnmuted = checked
                         }
 
-                        C.SettingHint {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("(Unchecked)")
                         }
 
-                        C.SettingLabel {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("Speech Processing:")
                             visible: typeof Chiaki.settings.speechProcessing !== "undefined"
@@ -1756,13 +1736,13 @@ DialogView {
                             visible: typeof Chiaki.settings.speechProcessing !== "undefined"
                         }
 
-                        C.SettingHint {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("(Unchecked)")
                             visible: typeof Chiaki.settings.speechProcessing !== "undefined"
                         }
 
-                        C.SettingLabel {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("Noise To Suppress:")
                             visible: if (typeof Chiaki.settings.speechProcessing !== "undefined") {Chiaki.settings.speechProcessing} else {false}
@@ -1787,13 +1767,13 @@ DialogView {
                             }
                         }
 
-                        C.SettingHint {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("(6 dB)")
                             visible: if (typeof Chiaki.settings.speechProcessing !== "undefined") {Chiaki.settings.speechProcessing} else {false}
                         }
 
-                        C.SettingLabel {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("Echo To Suppress:")
                             visible: if (typeof Chiaki.settings.speechProcessing !== "undefined") {Chiaki.settings.speechProcessing} else {false}
@@ -1818,13 +1798,13 @@ DialogView {
                             }
                         }
 
-                        C.SettingHint {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("(30 dB)")
                             visible: if (typeof Chiaki.settings.speechProcessing !== "undefined") {Chiaki.settings.speechProcessing} else {false}
                         }
 
-                        C.SettingLabel {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("Weak Wifi Notification:")
                         }
@@ -1847,12 +1827,12 @@ DialogView {
                             }
                         }
 
-                        C.SettingHint {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("(3%)")
                         }
 
-                        C.SettingLabel {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("Packet Loss Reported Max:")
                         }
@@ -1875,12 +1855,12 @@ DialogView {
                             }
                         }
 
-                        C.SettingHint {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("(5%)")
                         }
 
-                        C.SettingLabel {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("Request IDR Frame on FEC Failure")
                         }
@@ -1890,12 +1870,12 @@ DialogView {
                             onToggled: Chiaki.settings.iDROnFECFailureEnabled = !Chiaki.settings.iDROnFECFailureEnabled
                         }
 
-                        C.SettingHint {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("(Unchecked)")
                         }
 
-                        C.SettingLabel {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("Show Stream Stats During Gameplay")
                         }
@@ -1906,7 +1886,7 @@ DialogView {
                             onToggled: Chiaki.settings.showStreamStats = !Chiaki.settings.showStreamStats
                         }
 
-                        C.SettingHint {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("(Unchecked)")
                         }
@@ -1915,11 +1895,6 @@ DialogView {
             }
 
             Item {
-                C.SettingsCard {
-                    anchors.fill: parent
-                    anchors.margins: 6
-                }
-
                 // Consoles
                 Flickable {
                     id: consolesFlick
@@ -2246,11 +2221,6 @@ DialogView {
             }
 
             Item {
-                C.SettingsCard {
-                    anchors.fill: parent
-                    anchors.margins: 6
-                }
-
                 // Keys
                 id: controllerMapping
                 Flickable {
@@ -2596,11 +2566,6 @@ DialogView {
             }
 
             Item {
-                C.SettingsCard {
-                    anchors.fill: parent
-                    anchors.margins: 6
-                }
-
                 // Controllers
                 Flickable {
                     id: controllersFlick
@@ -2646,7 +2611,7 @@ DialogView {
                         RowLayout {
                             spacing: 10
                             Layout.alignment: Qt.AlignHCenter
-                            C.SettingLabel {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("Background Controller Events:")
                             }
@@ -2659,7 +2624,7 @@ DialogView {
                                 onToggled: Chiaki.settings.allowJoystickBackgroundEvents = checked
                             }
 
-                            C.SettingHint {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("(Checked)")
                             }
@@ -2667,7 +2632,7 @@ DialogView {
                         RowLayout {
                             spacing: 10
                             Layout.alignment: Qt.AlignHCenter
-                            C.SettingLabel {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("Dpad Touchpad Emulation")
                             }
@@ -2687,7 +2652,7 @@ DialogView {
                                 }
                             }
 
-                            C.SettingHint {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("(Checked)")
                             }
@@ -2698,7 +2663,7 @@ DialogView {
                             spacing: 10
                             Layout.alignment: Qt.AlignHCenter
                             visible: Chiaki.settings.dpadTouchEnabled
-                            C.SettingLabel {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("Dpad Touch Increment:")
                             }
@@ -2730,7 +2695,7 @@ DialogView {
                                 }
                             }
 
-                            C.SettingHint {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 Layout.leftMargin: 100
                                 text: qsTr("(0.3 mm)")
@@ -2740,7 +2705,7 @@ DialogView {
                             spacing: 10
                             visible: Chiaki.settings.dpadTouchEnabled
                             Layout.alignment: Qt.AlignHCenter
-                            C.SettingLabel {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("Dpad Regular/Touch Combo:")
                             }
@@ -2821,7 +2786,7 @@ DialogView {
                                 KeyNavigation.right: dpadShortcut4
                             }
 
-                            C.SettingHint {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("(L1+R1+dpad Up)")
                             }
@@ -2829,7 +2794,7 @@ DialogView {
                         RowLayout {
                             spacing: 10
                             Layout.alignment: Qt.AlignHCenter
-                            C.SettingLabel {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("Buttons By Position:")
                             }
@@ -2851,7 +2816,7 @@ DialogView {
                                 KeyNavigation.right: posButtons
                             }
 
-                            C.SettingHint {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("(Unchecked)")
                             }
@@ -2859,7 +2824,7 @@ DialogView {
                         RowLayout {
                             spacing: 10
                             Layout.alignment: Qt.AlignHCenter
-                            C.SettingLabel {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("Rumble Haptics:")
                             }
@@ -2872,7 +2837,7 @@ DialogView {
                                 onActivated: (index) => Chiaki.settings.rumbleHapticsIntensity = index;
                             }
 
-                            C.SettingHint {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("(Normal)")
                             }
@@ -2880,7 +2845,7 @@ DialogView {
                         RowLayout {
                             spacing: 10
                             Layout.alignment: Qt.AlignHCenter
-                            C.SettingLabel {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("True Haptics Intensity:")
                             }
@@ -2909,7 +2874,7 @@ DialogView {
                                 }
                             }
 
-                            C.SettingHint {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 Layout.leftMargin: 250
                                 text: qsTr("(console setting)")
@@ -2920,11 +2885,6 @@ DialogView {
             }
 
             Item {
-                C.SettingsCard {
-                    anchors.fill: parent
-                    anchors.margins: 6
-                }
-
                 // Remote (PSN and Hole Punching)
                 Flickable {
                     id: remoteFlick
@@ -2988,7 +2948,7 @@ DialogView {
                         }
 
 
-                        C.SettingLabel {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("Hole Punching Port Guessing:")
                         }
@@ -3000,12 +2960,12 @@ DialogView {
                             onToggled: Chiaki.settings.portGuessingEnabled = checked
                         }
 
-                        C.SettingHint {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("(Unchecked)")
                         }
 
-                        C.SettingLabel {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("Port Guess Count:")
                         }
@@ -3029,13 +2989,13 @@ DialogView {
                             }
                         }
 
-                        C.SettingHint {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             Layout.leftMargin: 100
                             text: qsTr("(75)")
                         }
 
-                        C.SettingLabel {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("Port Guess Socket Count:")
                         }
@@ -3060,7 +3020,7 @@ DialogView {
                             }
                         }
 
-                        C.SettingHint {
+                        Label {
                             Layout.alignment: Qt.AlignRight
                             text: qsTr("(250)")
                             Layout.leftMargin: 100
@@ -3070,11 +3030,6 @@ DialogView {
             }
 
             Item {
-                C.SettingsCard {
-                    anchors.fill: parent
-                    anchors.margins: 6
-                }
-
                 // Config (Options such as Import/Export and Logging)
                 Flickable {
                     id: configFlick
@@ -3163,11 +3118,6 @@ DialogView {
             }
 
             Item {
-                C.SettingsCard {
-                    anchors.fill: parent
-                    anchors.margins: 6
-                }
-
                 // Discord Rich Presence
                 Flickable {
                     id: discordFlick
@@ -3325,10 +3275,10 @@ DialogView {
                         GridLayout {
                             Layout.alignment: Qt.AlignHCenter
                             columns: 3
-                            rowSpacing: 10
+                            rowSpacing: 5
                             columnSpacing: 20
 
-                            C.SettingLabel {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("Discord Rich Presence:")
                             }
@@ -3341,12 +3291,12 @@ DialogView {
                                 onToggled: Chiaki.settings.discordPresenceEnabled = checked
                             }
 
-                            C.SettingHint {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("(Unchecked)")
                             }
 
-                            C.SettingLabel {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("Discord Application ID:")
                             }
@@ -3370,7 +3320,7 @@ DialogView {
                                 Material.roundedScale: Material.SmallScale
                             }
 
-                            C.SettingNote {
+                            Label {
                                 Layout.columnSpan: 3
                                 Layout.alignment: Qt.AlignHCenter
                                 Layout.maximumWidth: 760
@@ -3381,7 +3331,7 @@ DialogView {
                                 text: qsTr("Create a free application in the Discord Developer Portal (its name is what Discord shows after \"Playing\" when the game name is not used), copy its Application ID here and keep the Discord desktop app running. No bot, assets or OAuth are needed: cover art is loaded from public title databases.")
                             }
 
-                            C.SettingLabel {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("Connection:")
                             }
@@ -3398,7 +3348,7 @@ DialogView {
                                 text: Chiaki.discordPresence.discordUser ? qsTr("Logged in as %1").arg(Chiaki.discordPresence.discordUser) : ""
                             }
 
-                            C.SettingLabel {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("Idle:")
                             }
@@ -3409,12 +3359,12 @@ DialogView {
                                 onToggled: Chiaki.settings.discordShowIdle = checked
                             }
 
-                            C.SettingHint {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("(Checked)")
                             }
 
-                            C.SettingLabel {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("Game:")
                             }
@@ -3425,12 +3375,12 @@ DialogView {
                                 onToggled: Chiaki.settings.discordShowGame = checked
                             }
 
-                            C.SettingHint {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("(Checked)")
                             }
 
-                            C.SettingHint {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: ""
                             }
@@ -3442,12 +3392,12 @@ DialogView {
                                 onToggled: Chiaki.settings.discordGameAsActivityName = checked
                             }
 
-                            C.SettingHint {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("(Checked)")
                             }
 
-                            C.SettingHint {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: ""
                             }
@@ -3459,12 +3409,12 @@ DialogView {
                                 onToggled: Chiaki.settings.discordShowCoverArt = checked
                             }
 
-                            C.SettingHint {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("(Checked)")
                             }
 
-                            C.SettingLabel {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("Stream:")
                             }
@@ -3475,12 +3425,12 @@ DialogView {
                                 onToggled: Chiaki.settings.discordShowConsoleName = checked
                             }
 
-                            C.SettingHint {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("(Checked)")
                             }
 
-                            C.SettingHint {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: ""
                             }
@@ -3491,12 +3441,12 @@ DialogView {
                                 onToggled: Chiaki.settings.discordShowStreamInfo = checked
                             }
 
-                            C.SettingHint {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("(Checked)")
                             }
 
-                            C.SettingHint {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: ""
                             }
@@ -3507,12 +3457,12 @@ DialogView {
                                 onToggled: Chiaki.settings.discordShowElapsedTime = checked
                             }
 
-                            C.SettingHint {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("(Checked)")
                             }
 
-                            C.SettingHint {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: ""
                             }
@@ -3523,12 +3473,12 @@ DialogView {
                                 onToggled: Chiaki.settings.discordShowButtons = checked
                             }
 
-                            C.SettingHint {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("(Checked)")
                             }
 
-                            C.SettingLabel {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("Prospero Manager:")
                             }
@@ -3540,12 +3490,12 @@ DialogView {
                                 onToggled: Chiaki.settings.discordProsperoMgrEnabled = checked
                             }
 
-                            C.SettingHint {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("(Unchecked)")
                             }
 
-                            C.SettingNote {
+                            Label {
                                 Layout.columnSpan: 3
                                 Layout.alignment: Qt.AlignHCenter
                                 Layout.maximumWidth: 760
@@ -3556,7 +3506,7 @@ DialogView {
                                 text: qsTr("Used as a fallback when the console does not report the running game, and to add play time, game version and temperatures. Leave the URL empty to use http://<console address>:7070 of the console you are streaming from.")
                             }
 
-                            C.SettingLabel {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("Prospero Manager URL:")
                             }
@@ -3577,7 +3527,7 @@ DialogView {
                                 Material.roundedScale: Material.SmallScale
                             }
 
-                            C.SettingLabel {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("Prospero Manager Status:")
                             }
@@ -3589,7 +3539,7 @@ DialogView {
                                 text: Chiaki.discordPresence.prosperoMgrStatus
                             }
 
-                            C.SettingLabel {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("Poll Interval:")
                             }
@@ -3614,13 +3564,13 @@ DialogView {
                                 }
                             }
 
-                            C.SettingHint {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 Layout.leftMargin: 100
                                 text: qsTr("(10)")
                             }
 
-                            C.SettingHint {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: ""
                             }
@@ -3632,12 +3582,12 @@ DialogView {
                                 onToggled: Chiaki.settings.discordShowPlaytime = checked
                             }
 
-                            C.SettingHint {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("(Checked)")
                             }
 
-                            C.SettingHint {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: ""
                             }
@@ -3649,12 +3599,12 @@ DialogView {
                                 onToggled: Chiaki.settings.discordShowConsoleStats = checked
                             }
 
-                            C.SettingHint {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("(Unchecked)")
                             }
 
-                            C.SettingLabel {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("Missing cover art:")
                             }
@@ -3667,12 +3617,12 @@ DialogView {
                                 onToggled: Chiaki.settings.discordCoverUploadEnabled = checked
                             }
 
-                            C.SettingHint {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("(Unchecked)")
                             }
 
-                            C.SettingNote {
+                            Label {
                                 Layout.columnSpan: 3
                                 Layout.alignment: Qt.AlignHCenter
                                 Layout.maximumWidth: 760
@@ -3683,7 +3633,7 @@ DialogView {
                                 text: qsTr("Discord loads cover art from the internet, so it cannot read an icon straight off your console. Public title databases cover released games; for anything they do not list (unreleased, homebrew, regional) this uploads the console's icon to the host below and hands Discord that link. Each title is uploaded once and then cached. Leave it off to keep showing the chiaki-ng logo instead. Note that anyone with the link can view an uploaded image.")
                             }
 
-                            C.SettingLabel {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: qsTr("Upload URL:")
                             }
@@ -3698,7 +3648,7 @@ DialogView {
                                 onEditingFinished: Chiaki.settings.discordCoverUploadUrl = text
                             }
 
-                            C.SettingHint {
+                            Label {
                                 Layout.alignment: Qt.AlignRight
                                 text: ""
                             }

@@ -40,9 +40,5 @@
     <file>controls/PillButton.qml</file>
     <file>controls/TabBar.qml</file>
     <file>controls/TabButton.qml</file>
-    <file>controls/SettingLabel.qml</file>
-    <file>controls/SettingHint.qml</file>
-    <file>controls/SettingNote.qml</file>
-    <file>controls/SettingsCard.qml</file>
   </qresource>
 </RCC>
