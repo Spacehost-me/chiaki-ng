@@ -30,7 +30,7 @@ jobs:
         prerelease: ${{ contains(github.ref_name, '-') }}
         allowUpdates: true
         bodyFile: "${{ github.workspace }}/doc/release_notes.md"
-        token: "${{ secrets.RELEASE_PAT }}"
+        token: "${{ secrets.RELEASE_PAT || github.token }}"
     outputs:
       upload_url: ${{ steps.maker.outputs.upload_url }}
 
