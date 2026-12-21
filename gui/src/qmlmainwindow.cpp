@@ -5967,7 +5967,8 @@ void QmlMainWindow::createSwapchain()
         layer = send_id(layer, content_layer_sel);
     VkMetalSurfaceCreateInfoEXT surfaceInfo = {};
     surfaceInfo.sType = VK_STRUCTURE_TYPE_METAL_SURFACE_CREATE_INFO_EXT;
-    surfaceInfo.pLayer = reinterpret_cast<const CAMetalLayer*>(layer);
+    // pLayer is const in older Vulkan headers and non-const in newer ones
+    surfaceInfo.pLayer = reinterpret_cast<decltype(surfaceInfo.pLayer)>(layer);
     err = vk_funcs.vkCreateMetalSurfaceEXT(placebo_vk_inst->instance, &surfaceInfo, nullptr, &surface);
 #elif defined(Q_OS_WIN)
     VkWin32SurfaceCreateInfoKHR surfaceInfo = {};
